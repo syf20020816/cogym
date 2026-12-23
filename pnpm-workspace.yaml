@@ -1,2 +1,7 @@
 allowBuilds:
   esbuild: true
+minimumReleaseAgeExclude:
+  - '@capacitor/android@9.2.1'
+  - '@capacitor/camera@9.0.2'
+  - '@capacitor/cli@9.2.1'
+  - '@capacitor/core@9.2.1'

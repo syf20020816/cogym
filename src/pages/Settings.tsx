@@ -21,6 +21,7 @@ export default function Settings() {
   const cfg = aiConfigs[0];
   const [baseUrl, setBaseUrl] = useState(cfg?.baseUrl ?? '');
   const [model, setModel] = useState(cfg?.model ?? '');
+  const [visionModel, setVisionModel] = useState(cfg?.visionModel ?? '');
   const [apiKey, setApiKey] = useState('');
   const [testing, setTesting] = useState(false);
 
@@ -157,6 +158,9 @@ export default function Settings() {
         <div className="field"><label>模型</label>
           <input value={model} onChange={(e) => setModel(e.target.value)} placeholder="gpt-4o-mini / deepseek-chat / qwen-vl-max" />
         </div>
+        <div className="field"><label>视觉模型（可选，用于拍照识图，留空沿用上面的模型）</label>
+          <input value={visionModel} onChange={(e) => setVisionModel(e.target.value)} placeholder="gpt-4o-mini / qwen-vl-max / llava" />
+        </div>
         <div style={{ display: 'flex', gap: 8 }}>
           <button className="btn ghost" style={{ flex: 1 }} onClick={testConnection} disabled={testing}>
             {testing ? '测试中…' : '测试连接'}
@@ -167,7 +171,7 @@ export default function Settings() {
             else localStorage.removeItem(AI_KEY_STORAGE);
             saveAiConfig({
               ...(cfg ?? { id: 'ai_default', capabilities: { text: true, vision: true, stream: false }, timeoutMs: 20000, isDefault: true, name: '我的 AI' }),
-              name: '我的 AI', baseUrl, model, hasKey: key.length > 0,
+              name: '我的 AI', baseUrl, model, visionModel: visionModel.trim() || undefined, hasKey: key.length > 0,
             });
             setApiKey('');
             toast('AI 配置已保存', 'ok');
