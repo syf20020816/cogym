@@ -1,0 +1,5 @@
+android/*
+dist/*
+*.apk
+*.ipa
+node_modules
